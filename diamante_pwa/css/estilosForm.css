@@ -1,0 +1,61 @@
+/* --- MÓDULO DE AUTENTICACIÓN (login / registro) --- */
+.auth-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+    padding: 28px;
+}
+
+.auth-tabs {
+    display: flex;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--borde);
+}
+
+.auth-tab {
+    flex: 1;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 12px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #7a6a88;
+    cursor: pointer;
+    transition: color .3s, border-color .3s;
+}
+
+.auth-tab:hover { color: var(--morado-claro); }
+.auth-tab.active { color: var(--morado); border-bottom-color: var(--morado); }
+.auth-tab:focus { outline: none; }
+.auth-tab:focus-visible { outline: 2px solid var(--morado); outline-offset: -2px; }
+
+.auth-form { display: none; animation: aparecer .25s ease; }
+.auth-form.active { display: block; }
+.auth-form h2 { text-align: center; margin-top: 0; color: var(--morado); }
+
+.form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; flex: 1; }
+.form-group label { font-weight: bold; }
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    background: white;
+}
+
+.form-row { display: flex; flex-direction: column; }
+
+.boton-block { display: block; width: 100%; margin-top: 8px; }
+.boton:disabled, .boton-secundario:disabled { opacity: .6; cursor: not-allowed; }
+
+@media (min-width: 600px) {
+    .form-row { flex-direction: row; gap: 12px; }
+}
+
+.auth-form input:focus, .panel-formulario input:focus, .panel-formulario select:focus { outline: 2px solid var(--morado-claro); outline-offset: 1px; }
+.auth-form label, .panel-formulario label { line-height: 1.4; }

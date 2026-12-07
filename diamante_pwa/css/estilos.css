@@ -1,0 +1,192 @@
+
+:root {
+    --morado: #6a0dad;
+    --morado-claro: #8e44ad;
+    --fondo: #f3eef8;
+    --tarjeta: #faf5ff;
+    --borde: #d5b3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: var(--fondo);
+    color: #29252d;
+}
+
+.encabezado {
+    background: var(--morado);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.encabezado h1, .encabezado h3, .encabezado p { margin: 5px; }
+
+.navegacion {
+    display: flex;
+    flex-direction: column;
+    background: var(--morado-claro);
+    text-align: center;
+}
+
+.navegacion a {
+    color: white;
+    padding: 11px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.navegacion a.active { background: var(--morado); }
+
+.contenedor {
+    width: 92%;
+    max-width: 1100px;
+    min-height: 480px;
+    margin: 25px auto;
+}
+
+.view-module { display: none; animation: aparecer .25s ease; }
+.view-module.active { display: block; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.presentacion, .sobre { text-align: center; }
+.presentacion img { width: 100%; max-width: 600px; border-radius: 8px; }
+.presentacion p { max-width: 720px; margin: 18px auto; }
+.sobre { margin-top: 35px; }
+
+.boton, .boton-secundario {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    padding: 11px 18px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.boton { background: var(--morado-claro); color: white; }
+.boton:hover { background: var(--morado); }
+.boton-secundario { background: #e8d9f2; color: var(--morado); }
+
+.servicios-container, .modulo-cita, .lista-citas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.servicio, .panel-formulario, .resumen-cita, .cita-card, .contacto {
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 9px;
+    padding: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .08);
+}
+
+.servicio { text-align: center; }
+.servicio img { width: 120px; height: 90px; object-fit: cover; border-radius: 5px; }
+
+.panel-formulario { display: flex; flex-direction: column; gap: 8px; }
+.panel-formulario label { font-weight: bold; margin-top: 5px; }
+.panel-formulario input, .panel-formulario select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    background: white;
+}
+
+.resumen-cita { border-top: 7px solid var(--morado); }
+.estado { display: inline-block; background: #fff1b8; padding: 6px 10px; border-radius: 15px; }
+.mensaje { min-height: 18px; font-weight: bold; }
+.mensaje.exito { color: #247a35; }
+.mensaje.error { color: #b3261e; }
+
+.cabecera-citas { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.cita-card h3 { color: var(--morado); margin-top: 0; }
+.cita-card p { margin: 7px 0; }
+
+.contacto img { width: 20px; height: 20px; object-fit: contain; vertical-align: middle; }
+
+footer { text-align: center; background: var(--morado); color: white; padding: 15px; margin-top: 35px; }
+.instagram-icon { width: 28px; }
+
+@media (min-width: 768px) {
+    .navegacion { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+    .servicios-container { grid-template-columns: repeat(3, 1fr); }
+    .modulo-cita { grid-template-columns: 1fr 1fr; align-items: start; }
+    .resumen-cita { position: sticky; top: 20px; }
+    .lista-citas { grid-template-columns: repeat(2, 1fr); }
+    .cabecera-citas { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+
+@media (min-width: 1000px) {
+    .lista-citas { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* --- Sesión y navegación protegida --- */
+[hidden] { display: none !important; }
+.saludo { text-align: center; font-weight: bold; color: var(--morado); margin: 0 0 10px; }
+.cabecera-citas .boton-secundario:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Mejoras para PWA, accesibilidad y pantallas pequeñas */
+:focus-visible { outline: 3px solid #b56be0; outline-offset: 3px; }
+button, input, select { font: inherit; }
+button:disabled { opacity: .65; cursor: not-allowed; }
+.acciones-form, .acciones-cita { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.acciones-cita { margin-top: 16px; }
+.boton-peligro { border: 0; border-radius: 6px; padding: 11px 18px; background: #a3263b; color: #fff; font-weight: bold; cursor: pointer; }
+.boton-peligro:hover { background: #7e1d2e; }
+.ayuda-citas, .aviso-local, .footer-note { color: #65566e; font-size: .92rem; }
+.aviso-local { margin: 20px 0 0; text-align: center; }
+.contacto a { color: var(--morado); font-weight: bold; }
+
+@media (max-width: 480px) {
+  .encabezado { padding: 16px 12px; }
+  .encabezado h1 { font-size: 1.8rem; }
+  .contenedor { width: 94%; margin: 18px auto; }
+  .auth-container { padding: 18px; }
+  .navegacion a { padding: 10px 8px; }
+  .modulo-cita { gap: 12px; }
+  .acciones-form > button, .acciones-cita > button { flex: 1 1 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Imágenes de los servicios */
+.servicio img {
+    width: 150px;
+    height: 120px;
+    object-fit: contain;
+}
+
+/* Logotipo DIAMANTE: mostrar imagen completa */
+.presentacion {
+    width: 100%;
+    text-align: center;
+    overflow: visible;
+}
+
+.presentacion img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 8px;
+    margin: 0 auto;
+}

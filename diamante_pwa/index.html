@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6a0dad">
+  <meta name="description" content="DIAMANTE Spa y Medicina Alternativa. Agenda y administra tus citas de bienestar.">
+  <title>DIAMANTE Spa y Medicina Alternativa</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./img/icon-192.png">
+  <link rel="stylesheet" href="./css/estilos.css">
+  <link rel="stylesheet" href="./css/estilosForm.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>DIAMANTE</h1>
+    <h3>Spa y Medicina Alternativa</h3>
+    <p>Bienestar para tu cuerpo, mente y energía</p>
+  </header>
+
+  <nav class="navegacion" id="main-nav" aria-label="Navegación principal">
+    <a href="#/login" id="nav-login" class="nav-link">Iniciar sesión</a>
+    <a href="#/inicio" id="nav-inicio" class="nav-link" hidden>Inicio</a>
+    <a href="#/servicios" id="nav-servicios" class="nav-link" hidden>Servicios</a>
+    <a href="#/agendar" id="nav-agendar" class="nav-link" hidden>Agendar cita</a>
+    <a href="#/citas" id="nav-citas" class="nav-link" hidden>Mis citas</a>
+    <a href="#/contacto" id="nav-contacto" class="nav-link" hidden>Contacto</a>
+    <a href="#/login" id="nav-logout" class="nav-link" hidden>Cerrar sesión</a>
+  </nav>
+
+  <main class="contenedor" id="router-view">
+    <section id="view-login" class="view-module" aria-labelledby="login-title">
+      <div class="auth-container">
+        <div class="auth-tabs" role="tablist" aria-label="Acceso a la cuenta">
+          <button type="button" id="tab-login" class="auth-tab active" role="tab" aria-selected="true">Iniciar sesión</button>
+          <button type="button" id="tab-register" class="auth-tab" role="tab" aria-selected="false">Registrarse</button>
+        </div>
+        <form id="form-login" class="auth-form active">
+          <h2 id="login-title">Bienvenido a DIAMANTE</h2>
+          <div class="form-group"><label for="login-email">Correo electrónico</label><input type="email" id="login-email" name="email" autocomplete="username" required placeholder="correo@ejemplo.com"></div>
+          <div class="form-group"><label for="login-password">Contraseña</label><input type="password" id="login-password" name="password" autocomplete="current-password" required placeholder="********"></div>
+          <button type="submit" class="boton boton-block">Ingresar</button>
+          <p id="mensaje-login" class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+        <form id="form-registro" class="auth-form">
+          <h2>Registro de perfil</h2>
+          <div class="form-group"><label for="nombre">Nombre completo</label><input type="text" id="nombre" name="nombre" autocomplete="name" required maxlength="120"></div>
+          <div class="form-row">
+            <div class="form-group"><label for="nacimiento">Fecha de nacimiento</label><input type="date" id="nacimiento" name="nacimiento" required></div>
+            <div class="form-group"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required></div>
+          </div>
+          <div class="form-group"><label for="direccion">Dirección</label><input type="text" id="direccion" name="direccion" autocomplete="street-address" required maxlength="200"></div>
+          <div class="form-group"><label for="email">Correo electrónico</label><input type="email" id="email" name="email" autocomplete="email" placeholder="correo@ejemplo.com" required></div>
+          <div class="form-row">
+            <div class="form-group"><label for="nickname">Nickname</label><input type="text" id="nickname" name="nickname" autocomplete="nickname" required maxlength="50"></div>
+            <div class="form-group"><label for="password">Contraseña</label><input type="password" id="password" name="password" autocomplete="new-password" minlength="8" required></div>
+          </div>
+          <button type="submit" class="boton boton-block">Registrar información</button>
+          <p id="mensaje-registro" class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+        <p class="aviso-local">Esta versión escolar guarda la información únicamente en este dispositivo.</p>
+      </div>
+    </section>
+
+    <section id="view-inicio" class="view-module">
+      <p id="saludo" class="saludo"></p>
+      <div class="presentacion">
+        <h2>Bienvenido</h2>
+        <img src="./img/spa.jpeg" alt="Ilustración de un espacio de spa">
+        <p>Ofrecemos terapias de spa y medicina alternativa enfocadas en mejorar tu bienestar y ayudarte a encontrar equilibrio físico y emocional.</p>
+        <a class="boton" href="#/agendar">AGENDAR CITA</a>
+      </div>
+      <div class="sobre"><h2>Sobre la terapeuta</h2><p>Especialista en terapias de bienestar, medicina alternativa y tratamientos de relajación.</p></div>
+    </section>
+
+    <section id="view-servicios" class="view-module">
+      <h2>Servicios más solicitados</h2>
+      <div class="servicios-container">
+        <article class="servicio"><h3>Masajes Estéticos</h3><img src="./img/estetico.svg" alt="Ilustración de masaje estético"><p>Masajes reductivos, reafirmantes y tratamientos corporales.</p></article>
+        <article class="servicio"><h3>Medicina Alternativa</h3><img src="./img/acupuntura.svg" alt="Ilustración de medicina alternativa"><p>Acupuntura, aromaterapia, homeopatía y terapias naturales.</p></article>
+        <article class="servicio"><h3>Masajes Terapéuticos</h3><img src="./img/terapeutico.svg" alt="Ilustración de masaje terapéutico"><p>Relajantes, descontracturantes y drenaje linfático.</p></article>
+      </div>
+    </section>
+
+    <section id="view-agendar" class="view-module">
+      <h2 id="titulo-form-cita">Agendar cita</h2>
+      <div class="modulo-cita">
+        <form id="form-cita" class="panel-formulario">
+          <input type="hidden" id="cita-id">
+          <label for="cita-nombre">Nombre</label><input type="text" id="cita-nombre" maxlength="120" required>
+          <label for="cita-servicio">Servicio</label>
+          <select id="cita-servicio" required><option value="">Selecciona un servicio</option><option>Masaje Estético</option><option>Medicina Alternativa</option><option>Masaje Terapéutico</option></select>
+          <label for="cita-fecha">Fecha</label><input type="date" id="cita-fecha" required>
+          <label for="cita-hora">Hora</label><input type="time" id="cita-hora" required>
+          <label for="cita-telefono">Teléfono</label><input type="tel" id="cita-telefono" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10 dígitos" required>
+          <div class="acciones-form"><button type="submit" id="btn-guardar-cita" class="boton">Guardar cita</button><button type="button" id="btn-cancelar-edicion" class="boton-secundario" hidden>Cancelar edición</button></div>
+          <p id="mensaje-cita" class="mensaje" role="status" aria-live="polite"></p>
+        </form>
+        <article class="resumen-cita"><h3>Vista previa de tu cita</h3>
+          <p><strong>Nombre:</strong> <span id="preview-nombre">Sin nombre</span></p><p><strong>Servicio:</strong> <span id="preview-servicio">Sin seleccionar</span></p><p><strong>Fecha:</strong> <span id="preview-fecha">Sin seleccionar</span></p><p><strong>Hora:</strong> <span id="preview-hora">Sin seleccionar</span></p><p><strong>Teléfono:</strong> <span id="preview-telefono">Sin teléfono</span></p><span class="estado">Pendiente</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="view-citas" class="view-module">
+      <div class="cabecera-citas"><h2>Mis citas</h2><button type="button" id="btn-actualizar" class="boton-secundario">Actualizar</button></div>
+      <p class="ayuda-citas">Desde aquí puedes consultar, modificar o eliminar tus citas.</p>
+      <div id="lista-citas" class="lista-citas" aria-live="polite"></div>
+    </section>
+
+    <section id="view-contacto" class="view-module">
+      <h2>Contacto</h2>
+      <div class="contacto"><p><span aria-hidden="true">📍</span> Dirección: O'donoju #736, Col. Linda Vista, Tlaquepaque, Jalisco</p><p><span aria-hidden="true">☎</span> Teléfono: 33 1396 0670</p><p><span aria-hidden="true">✉</span> WhatsApp: 33 1396 0670</p><p><a href="https://www.instagram.com/di.ama.n.tespa" target="_blank" rel="noopener noreferrer">Instagram de DIAMANTE</a></p></div>
+    </section>
+  </main>
+
+  <footer><p>2026 © DIAMANTE Spa y Medicina Alternativa</p><p class="footer-note">Aplicación web progresiva</p></footer>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
